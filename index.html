@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقديم طلب اللجوء إلى أوروبا - النموذج الرسمي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="logo-text">تقديم طلب اللجوء إلى أوروبا</div>
+        </div>
+    </header>
+    
+    <main class="main">
+        <div class="container">
+            <div class="info-panel">
+                <h1>تقديم طلب اللجوء إلى أوروبا</h1>
+                <p>يوفر هذا النظام الإلكتروني طريقة سهلة وآمنة لتقديم طلب اللجوء إلى دول الاتحاد الأوروبي. يرجى تعبئة جميع الحقول بدقة وتقديم المعلومات الصحيحة لضمان معالجة طلبك بأسرع وقت ممكن.</p>
+                
+                <div class="info-banner">
+                    <i class="fas fa-lock"></i>
+                    <h3>لماذا يجب عليك تسجيل بريدك الإلكتروني وكلمة السر؟</h3>
+                    <p>إنشاء حساب خاص بك يضمن لك متابعة طلبك وتلقي التحديثات المهمة</p>
+                </div>
+                
+                <div class="benefits">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>حماية وأمان</h3>
+                            <p>بياناتك محمية وفق معايير الخصوصية الأوروبية</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>متابعة الطلب</h3>
+                            <p>تلقّى تحديثات حول حالة طلبك عبر البريد الإلكتروني</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>الرجوع للطلب</h3>
+                            <p>يمكنك الرجوع وتعديل طلبك في أي وقت باستخدام حسابك</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-file-download"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>وثائق مهمة</h3>
+                            <p>ستتلقى وثائق وملفات مهمة على بريدك الإلكتروني</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-container">
+                <div class="form-box">
+                    <div class="form-header">
+                        <h2>نموذج طلب اللجوء</h2>
+                        <p>الرجاء تعبئة جميع الحقول الإلزامية (*) لضمان معالجة طلبك</p>
+                    </div>
+                    
+                    <div class="info-banner">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <p>يجب أن يكون البريد الإلكتروني وكلمة السر صحيحين ليتم التواصل معك</p>
+                    </div>
+                    
+                    <div id="userInfo" class="user-info">
+                        <div class="user-info-header">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="user-details">
+                                <div id="userName" class="user-name"></div>
+                                <div id="userEmail" class="user-email"></div>
+                            </div>
+                            <button class="logout-btn" onclick="logoutFacebook()">
+                                <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                            </button>
+                        </div>
+                        <div class="fb-connected">
+                            <i class="fas fa-check-circle"></i> متصل بحساب الفيسبوك
+                        </div>
+                    </div>
+                    
+                    <div class="social-login">
+                        <button id="fbLoginBtn" class="facebook-login">
+                            <i class="fab fa-facebook"></i> تسجيل الدخول بحساب الفيسبوك
+                        </button>
+                    </div>
+                    
+                    <div class="social-divider">
+                        <span>أو</span>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-steps">
+                            <div class="progress-bar" id="progressBar" style="width: 33.33%;"></div>
+                            <div class="step active" id="step1">
+                                1
+                                <span class="step-label">المعلومات الشخصية</span>
+                            </div>
+                            <div class="step" id="step2">
+                                2
+                                <span class="step-label">معلومات السفر</span>
+                            </div>
+                            <div class="step" id="step3">
+                                3
+                                <span class="step-label">سبب اللجوء</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form id="asylumForm">
+                        <!-- Step 1: Personal Information -->
+                        <div class="form-step active" id="stepForm1">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName" class="required">الاسم الأول</label>
+                                    <input type="text" id="firstName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName" class="required">الاسم الأخير</label>
+                                    <input type="text" id="lastName" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="nationality" class="required">الجنسية</label>
+                                <select id="nationality" required>
+                                    <option value="">-- اختر الجنسية --</option>
+                                    <option value="syrian">سوري</option>
+                                    <option value="iraqi">عراقي</option>
+                                    <option value="yemeni">يمني</option>
+                                    <option value="afghan">أفغاني</option>
+                                    <option value="somali">صومالي</option>
+                                    <option value="other">أخرى</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="birthDate" class="required">تاريخ الميلاد</label>
+                                    <input type="date" id="birthDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="gender" class="required">الجنس</label>
+                                    <select id="gender" required>
+                                        <option value="">-- اختر الجنس --</option>
+                                        <option value="male">ذكر</option>
+                                        <option value="female">أنثى</option>
+                                        <option value="other">أخرى</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="maritalStatus" class="required">الحالة الاجتماعية</label>
+                                <select id="maritalStatus" required>
+                                    <option value="">-- اختر الحالة الاجتماعية --</option>
+                                    <option value="single">أعزب/عزباء</option>
+                                    <option value="married">متزوج/ة</option>
+                                    <option value="divorced">مطلق/ة</option>
+                                    <option value="widowed">أرمل/ة</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="dependents">عدد المعالين (إن وجد)</label>
+                                <input type="number" id="dependents" min="0" value="0">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email" class="required">البريد الإلكتروني</label>
+                                <input type="email" id="email" required>
+                                <div class="password-rules">
+                                    يجب أن يكون بريدًا إلكترونيًا صالحًا مثل: example@domain.com
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="password" class="required">كلمة السر</label>
+                                <input type="password" id="password" required>
+                                <i class="fas fa-eye password-toggle" onclick="togglePassword('password')"></i>
+                                <div class="password-strength" id="passwordStrength"></div>
+                                <div class="password-rules">
+                                    <p>يجب أن تحتوي كلمة السر على:</p>
+                                    <ul>
+                                        <li id="lengthRule">8 أحرف على الأقل</li>
+                                        <li id="numberRule">رقم واحد على الأقل</li>
+                                        <li id="charRule">حرف خاص واحد على الأقل (!@#$%^&*)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="confirmPassword" class="required">تأكيد كلمة السر</label>
+                                <input type="password" id="confirmPassword" required>
+                                <i class="fas fa-eye password-toggle" onclick="togglePassword('confirmPassword')"></i>
+                                <div id="passwordMatch" class="password-rules"></div>
+                            </div>
+                            
+                            <div class="form-note">
+                                <i class="fas fa-info-circle"></i> سيتم استخدام البريد الإلكتروني وكلمة السر للتواصل معك ومتابعة طلبك
+                            </div>
+                            
+                            <div class="form-buttons">
+                                <div></div>
+                                <button type="button" class="btn btn-next" onclick="nextStep(1)">التالي <i class="fas fa-arrow-left"></i></button>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2: Travel Information -->
+                        <div class="form-step" id="stepForm2">
+                            <div class="form-group">
+                                <label for="currentLocation" class="required">البلد الحالي</label>
+                                <input type="text" id="currentLocation" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="destination" class="required">الدولة الأوروبية المراد اللجوء إليها</label>
+                                <select id="destination" required>
+                                    <option value="">-- اختر الدولة --</option>
+                                    <option value="germany">ألمانيا</option>
+                                    <option value="france">فرنسا</option>
+                                    <option value="sweden">السويد</option>
+                                    <option value="netherlands">هولندا</option>
+                                    <option value="belgium">بلجيكا</option>
+                                    <option value="austria">النمسا</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="entryDate" class="required">تاريخ الوصول إلى أوروبا</label>
+                                    <input type="date" id="entryDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="entryMethod" class="required">طريقة الوصول</label>
+                                    <select id="entryMethod" required>
+                                        <option value="">-- اختر الطريقة --</option>
+                                        <option value="air">طائرة</option>
+                                        <option value="land">براً</option>
+                                        <option value="sea">بحراً</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="travelCompanions">مرافقون أثناء السفر</label>
+                                <textarea id="travelCompanions" rows="2" placeholder="من رافقك أثناء رحلتك؟ (أفراد العائلة، أصدقاء، إلخ)"></textarea>
+                            </div>
+                            
+                            <div class="form-buttons">
+                                <button type="button" class="btn btn-prev" onclick="prevStep(2)"><i class="fas fa-arrow-right"></i> السابق</button>
+                                <button type="button" class="btn btn-next" onclick="nextStep(2)">التالي <i class="fas fa-arrow-left"></i></button>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3: Asylum Reason -->
+                        <div class="form-step" id="stepForm3">
+                            <div class="form-group">
+                                <label for="asylumReason" class="required">سبب طلب اللجوء</label>
+                                <textarea id="asylumReason" rows="4" required placeholder="الرجاء شرح الأسباب التي دفعتك لطلب اللجوء (اضطهاد، حرب، تمييز، إلخ)"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="evidence">أدلة داعمة (إن وجدت)</label>
+                                <textarea id="evidence" rows="3" placeholder="هل لديك أي وثائق أو أدلة تدعم طلبك؟ (وثائق طبية، تقارير، إلخ)"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="healthInfo">معلومات صحية هامة</label>
+                                <textarea id="healthInfo" rows="2" placeholder="هل تعاني من أي مشاكل صحية أو إعاقات يجب أن نأخذها بعين الاعتبار؟"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactPhone">رقم الهاتف</label>
+                                <input type="tel" id="contactPhone">
+                            </div>
+                            
+                            <div class="info-banner">
+                                <i class="fas fa-check-circle"></i>
+                                <p>بعد إرسال الطلب، سيتم التواصل معك على البريد الإلكتروني المسجل</p>
+                            </div>
+                            
+                            <div class="form-buttons">
+                                <button type="button" class="btn btn-prev" onclick="prevStep(3)"><i class="fas fa-arrow-right"></i> السابق</button>
+                                <button type="submit" class="btn btn-submit">إرسال الطلب <i class="fas fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <div id="message" class="message"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>روابط مهمة</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-file-alt"></i> شروط التقديم</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</a></li>
+                    <li><a href="#"><i class="fas fa-book"></i> دليل اللاجئين</a></li>
+                    <li><a href="#"><i class="fas fa-download"></i> نماذج للتحميل</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>الدعم والمساعدة</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-phone"></i> 800-234-5678</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> support@asylum-eu.org</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> مراكز المساعدة</a></li>
+                    <li><a href="#"><i class="fas fa-comments"></i> الدردشة المباشرة</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>موارد إضافية</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-gavel"></i> الحقوق والواجبات</a></li>
+                    <li><a href="#"><i class="fas fa-home"></i> خدمات الإسكان</a></li>
+                    <li><a href="#"><i class="fas fa-briefcase"></i> فرص العمل</a></li>
+                    <li><a href="#"><i class="fas fa-graduation-cap"></i> التعليم</a></li>
+                </ul>
+            </div>
+            
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة © 2025 - نظام تقديم طلبات اللجوء إلى أوروبا</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
